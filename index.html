@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carbon Emission Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header>
+        <h1>Carbon Emission Calculator</h1>
+        <p>Estimate your monthly and annual CO₂e based on transport, electricity, and food habits.</p>
+      </header>
+
+      <section class="card" aria-labelledby="units-title">
+        <h2 id="units-title">Units</h2>
+        <div class="row">
+          <label class="switch">
+            <input id="unitToggle" type="checkbox" />
+            <span class="slider" aria-hidden="true"></span>
+          </label>
+          <div class="unit-labels">
+            <span id="unitLabelImperial">Imperial (mi, mpg)</span>
+            <span id="unitLabelMetric" class="muted">Metric (km, L/100km)</span>
+          </div>
+        </div>
+      </section>
+
+      <form id="calculator" novalidate>
+        <section class="card" aria-labelledby="transport-title">
+          <h2 id="transport-title">Transportation (monthly)</h2>
+          <div class="grid">
+            <div class="field">
+              <label for="milesDriven">Car distance</label>
+              <input id="milesDriven" name="milesDriven" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 800" />
+              <small id="milesDrivenUnit">miles</small>
+            </div>
+            <div class="field">
+              <label for="carEfficiency">Car fuel efficiency</label>
+              <input id="carEfficiency" name="carEfficiency" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 28" />
+              <small id="carEfficiencyUnit">mpg</small>
+            </div>
+            <div class="field">
+              <label for="busMiles">Public transit (bus)</label>
+              <input id="busMiles" name="busMiles" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 50" />
+              <small id="busMilesUnit">miles</small>
+            </div>
+            <div class="field">
+              <label for="railMiles">Public transit (rail)</label>
+              <input id="railMiles" name="railMiles" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 40" />
+              <small id="railMilesUnit">miles</small>
+            </div>
+            <div class="field">
+              <label for="shortFlightMiles">Flights (short-haul)</label>
+              <input id="shortFlightMiles" name="shortFlightMiles" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 500" />
+              <small id="shortFlightMilesUnit">miles</small>
+            </div>
+            <div class="field">
+              <label for="longFlightMiles">Flights (long-haul)</label>
+              <input id="longFlightMiles" name="longFlightMiles" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 1000" />
+              <small id="longFlightMilesUnit">miles</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="electricity-title">
+          <h2 id="electricity-title">Electricity (monthly)</h2>
+          <div class="grid">
+            <div class="field">
+              <label for="kwh">Electricity usage</label>
+              <input id="kwh" name="kwh" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 350" />
+              <small>kWh</small>
+            </div>
+            <div class="field">
+              <label for="renewablePercent">Renewable share</label>
+              <input id="renewablePercent" name="renewablePercent" type="number" inputmode="decimal" min="0" max="100" step="any" placeholder="e.g., 25" />
+              <small>% of your electricity from renewables</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="food-title">
+          <h2 id="food-title">Food (weekly)</h2>
+          <div class="grid">
+            <div class="field">
+              <label for="meatServings">Meat servings</label>
+              <input id="meatServings" name="meatServings" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 10" />
+              <small>servings/week</small>
+            </div>
+            <div class="field">
+              <label for="dairyServings">Dairy servings</label>
+              <input id="dairyServings" name="dairyServings" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 14" />
+              <small>servings/week</small>
+            </div>
+            <div class="field">
+              <label for="foodWasteKg">Food waste</label>
+              <input id="foodWasteKg" name="foodWasteKg" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g., 2" />
+              <small>kg/week</small>
+            </div>
+          </div>
+        </section>
+
+        <details class="card">
+          <summary>Advanced emission factors (defaults shown)</summary>
+          <div class="grid">
+            <div class="field"><label for="factorGasolinePerGallon">Car: kg CO₂e per gallon</label><input id="factorGasolinePerGallon" type="number" step="any" value="8.887" /></div>
+            <div class="field"><label for="factorBusPerMile">Bus: kg CO₂e per mile</label><input id="factorBusPerMile" type="number" step="any" value="0.089" /></div>
+            <div class="field"><label for="factorRailPerMile">Rail: kg CO₂e per mile</label><input id="factorRailPerMile" type="number" step="any" value="0.041" /></div>
+            <div class="field"><label for="factorShortFlightPerMile">Short flight: kg CO₂e per mile</label><input id="factorShortFlightPerMile" type="number" step="any" value="0.254" /></div>
+            <div class="field"><label for="factorLongFlightPerMile">Long flight: kg CO₂e per mile</label><input id="factorLongFlightPerMile" type="number" step="any" value="0.150" /></div>
+            <div class="field"><label for="factorElectricityPerKwh">Electricity: kg CO₂e per kWh</label><input id="factorElectricityPerKwh" type="number" step="any" value="0.4" /></div>
+            <div class="field"><label for="factorMeatPerServing">Meat: kg CO₂e per serving</label><input id="factorMeatPerServing" type="number" step="any" value="3.0" /></div>
+            <div class="field"><label for="factorDairyPerServing">Dairy: kg CO₂e per serving</label><input id="factorDairyPerServing" type="number" step="any" value="0.5" /></div>
+            <div class="field"><label for="factorWastePerKg">Food waste: kg CO₂e per kg</label><input id="factorWastePerKg" type="number" step="any" value="2.5" /></div>
+          </div>
+          <p class="muted small">Adjust factors to match your region or sources. Defaults are approximate.</p>
+        </details>
+
+        <div class="actions">
+          <button type="button" id="calculateBtn">Calculate</button>
+          <button type="reset" id="resetBtn" class="secondary">Reset</button>
+        </div>
+      </form>
+
+      <section class="card" aria-labelledby="results-title">
+        <h2 id="results-title">Results</h2>
+        <div id="results" class="results">
+          <div class="result-row"><span>Transportation</span><strong id="resTransport">0.00 kg CO₂e/mo</strong></div>
+          <div class="result-row"><span>Electricity</span><strong id="resElectricity">0.00 kg CO₂e/mo</strong></div>
+          <div class="result-row"><span>Food</span><strong id="resFood">0.00 kg CO₂e/mo</strong></div>
+          <hr />
+          <div class="result-row total"><span>Total (monthly)</span><strong id="resTotalMonthly">0.00 kg CO₂e</strong></div>
+          <div class="result-row total muted"><span>Total (annual)</span><strong id="resTotalAnnual">0.00 kg CO₂e</strong></div>
+        </div>
+      </section>
+
+      <footer class="muted small">
+        <p>Note: Estimates are approximate. Results depend on your inputs and selected factors.</p>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
